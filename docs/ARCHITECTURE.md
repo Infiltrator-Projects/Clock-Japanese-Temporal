@@ -1,3 +1,9 @@
-# Late Edo Japanese Temporal Clock
+# How the clock works
 
-The historical Edo temporal clock notation, solar-season boundaries and tick policy remain in this provider. Common 1.19.81 at a99ef676b0e43c7e645c81756e3fd38be0a54406 supplies ABI, shared civil coordinates and generic arithmetic through its pinned actual static library rather than copied Common files. Provider-specific advanced solar model stays local pending an equally strong Common contract. Offline native installer and historical tests are retained.
+The [entry points](../src/provider.cpp) expose immutable metadata and two callbacks. The provider validates input before calculating a reading. The [formatter](../src/format.hpp) measures the UTF-8 bytes before committing any output. A buffer needs the entire label plus its final zero byte. Failed calls preserve the previous buffer and length.
+
+[Clock rules](../src/clock.hpp) select the next visible transition from the supplied instant. Timers are positive integral milliseconds. All evaluation state is private to the call. There is no heap, file access, global locale or background polling thread.
+
+Use a solar depression of 7 degrees 21 minutes 40 seconds. Divide the apparent day or night into six equal intervals and select the corresponding branch and bell count. Search for the next change in the interval or availability.
+
+[The ABI check](../tools/check-elf.sh) fails the build on unexpected exports, imports, shared libraries or startup hooks. The final Debian payload is extracted and tested again.

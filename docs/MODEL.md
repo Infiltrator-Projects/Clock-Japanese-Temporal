@@ -1,42 +1,19 @@
-# Late Edo Japanese Temporal Clock — computational and historical model
+# Reading the Late Edo Japanese Temporal Clock
 
-| Field | Value |
-| --- | --- |
-| Stable provider ID | `japanese-temporal` |
-| Resource kind | `clock` |
-| Canonical compiled name | `Late Edo Japanese Temporal Clock.so` |
-| Intended installation | `/System/Resources/Clocks/Late Edo Japanese Temporal Clock.so` |
+Day: U (6), Tatsu (5), Mi (4), Uma (9), Hitsuji (8), Saru (7). Night: Tori (6), Inu (5), I (4), Ne (9), Ushi (8), Tora (7). Each period is one sixth of the current day or night span. Its duration changes with season and location.
 
-## Maintained model
+If computed dawn and dusk are 05:00 and 19:00 in apparent solar time, each daylight toki lasts 140 ordinary minutes. The first is U, six bells. At 07:20 it advances to Tatsu, five bells. The night toki in this illustrative example last 100 minutes.
 
-Late Edo seasonal toki/bell hours using a documented 7°21′40″ dawn/dusk depression angle.
+## Calculation
 
-## Historical scope / fidelity limitation
+Use a solar depression of 7 degrees 21 minutes 40 seconds. Divide the apparent day or night into six equal intervals and select the corresponding branch and bell count. Search for the next change in the interval or availability.
 
-**Implemented interpretation:** Late Edo Japanese seasonal clock.
+## Limits
 
-**Fidelity boundary:** Uses computed modern astronomy rather than direct historical observations.
+The seconds option does not create subdivisions. Requires valid coordinates. Undefined crossings produce N/A. The model uses compact modern astronomy and the specified historical depression angle with an idealised horizon. Local terrain, weather and direct Edo observations are not modelled.
 
-This is an account of the implemented model, not a claim that a particular mathematical projection was observed or officially used in every historical period. Where the source model uses approximations, retrospective continuation or external ICU/CLDR authorities, that distinction must remain explicit.
+## Background
 
-## Observable behaviour
+Japanese seasonal clocks used unequal day and night hours and descending bell counts. The late Edo profile distinguishes dawn and dusk by a solar depression of 7 degrees 21 minutes 40 seconds, unlike the earlier fixed 36-minute extension.
 
-The clock owns both its notation and next-visible-tick scheduling. Its output needs valid geographic coordinates; missing/invalid coordinates are unavailable, not an implicit Greenwich location. Undefined solar crossings at extreme latitudes must be reported as unavailable rather than invented.
-
-## Unsupported inputs and reproducibility
-
-Missing providers are unavailable; consumers must not substitute a different provider with a similar name. Malformed or out-of-range inputs must return an explicit failure without modifying outputs. Module metadata must convey its true ID and kind, independent of filename ordering.
-
-## Provenance
-
-The model and boundary above are documented from the current resource build map, Calendar model matrix and Common historical-fidelity audit. Independent qualification and unresolved limitations are now recorded in [the forensic audit](FORENSIC-AUDIT.md).
-
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
-
-## Source provenance
-
-The original Common 1.19.78 extraction is historical evidence. Current builds use the authoritative pinned Common submodule. See [source record](../SOURCE.md) and [recorded results](../VALIDATION-RESULTS.json). The operational model, worked examples and limitations are maintained in [GUIDE.json](GUIDE.json).
+The model is implemented in [clock.hpp](../src/clock.hpp) and checked separately in [reference.hpp](../tests/reference.hpp).
