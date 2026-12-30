@@ -1,26 +1,27 @@
 # Late Edo Japanese Temporal Clock
 
-The late Edo model divides computed daylight and darkness into six unequal seasonal toki each, displaying a traditional branch name and bell count.
+Japanese wadokei kept unequal hours, futeijihō. Day and night each contain six intervals. The number of bell strokes falls from six to four then from nine to seven in each half. A branch name distinguishes the two occurrences of a bell count. The day begins at ake-mutsu and the night at kure-mutsu.
 
-If computed dawn and dusk are 05:00 and 19:00 in apparent solar time, each daylight toki lasts 140 ordinary minutes. The first is U, six bells. At 07:20 it advances to Tatsu, five bells. The night toki in this illustrative example last 100 minutes.
+The InfiltratorOS clock resource `japanese-temporal` implements the [Late Edo Japanese Temporal Clock reference](docs/reference/README.md). The reference covers the selected historical convention, calculations, numerical limits, worked examples, vocabulary, public interface and sources.
 
-## Version 1.0.14
+- [Offline reconstruction and independent testing](docs/reference/REBUILD.md)
+- [Feature and evidence register](docs/reference/COVERAGE.md)
+- [Illustrated reading guide](docs/GUIDE.pdf)
+- [Source history](SOURCE.md)
 
-A rejected output leaves the buffer and length untouched. The timer wakes on the first valid millisecond after polar unavailability. The late Edo depression angle is 7 degrees 21 minutes 40 seconds.
+## Build and verify
 
-This freestanding C++20 module implements the existing version 1 clock interface. It has no dynamic imports, startup constructors or runtime library dependencies. The pinned Common checkout supplies the public interface, test loader and packaging helpers. Neither build requires ICU.
-
-## Build and test
-
-Use a Linux checkout with Git, GNU Make, GCC and G++ with C++20 support, binutils, Bash and dpkg.
+Use a native GNU/Linux C++20 toolchain with Make, Bash and binutils. The public declarations are included. No Common source checkout or third-party development library is required for a normal build or test.
 
 ```sh
-git submodule update --init --recursive
-make -j4 check
-make -j4 audit-authorities
-make -j4 sanitise
+make -j2
+make check
+make audit-authorities
+make sanitise
 ```
 
-Use `make deb` for portable amd64 and `make native-deb` for a trained native package. The release workflow tests rewrite branches. Publication runs only on main.
+The portable resource is `build/Late Edo Japanese Temporal Clock.so`. Use `make deb` in a clean Git checkout for the portable Debian package or `make native-deb` for profile-guided compilation. The existing release workflow retains its source and Common revision identities.
 
-[Illustrated guide](docs/GUIDE.pdf) · [Clock model](docs/MODEL.md) · [Benchmarks](docs/COMPARISON.md) · [Verification](docs/VALIDATION.md) · [Packaging](docs/PACKAGING.md) · [Source history](SOURCE.md)
+## Model boundary
+
+The two reconstructions differ seasonally because fixed added time and fixed solar altitude are different criteria. When no usable crossing exists print N/A 和時. Coordinate and time precision do not establish how an individual historical bell was struck.
