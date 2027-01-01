@@ -7,7 +7,6 @@
   "model": "Use a solar depression of 7 degrees 21 minutes 40 seconds. Divide the apparent day or night into six equal intervals and select the corresponding branch and bell count. Search for the next change in the interval or availability.",
   "limits": "The seconds option does not create subdivisions. Requires valid coordinates. Undefined crossings produce N/A. The model uses compact modern astronomy and the specified historical depression angle with an idealised horizon. Local terrain, weather and direct Edo observations are not modelled.",
   "sources": [
-    "Historical convention: https://eco.mtk.nao.ac.jp/koyomi/wiki/",
     "Shared contract: https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md",
     "src/clock.hpp",
     "docs/MODEL.md",
